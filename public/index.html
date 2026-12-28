@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abhishek Yadav — Phone Number Lookup</title>
+  <meta name="description" content="Clean phone number intelligence lookup tool by Abhishek Yadav.">
+  <meta property="og:title" content="Abhishek Yadav — Phone Number Lookup">
+  <meta property="og:description" content="Clean phone number intelligence lookup tool by Abhishek Yadav.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F8F9FB;
+      --surface: #FFFFFF;
+      --surface-muted: #F1F5F9;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --ink: #0F172A;
+      --ink-secondary: #475569;
+      --ink-muted: #64748B;
+      --accent: #1D4ED8;
+      --accent-hover: #1E40AF;
+      --accent-soft: #EFF6FF;
+      --success: #15803D;
+      --danger: #B91C1C;
+      --danger-bg: #FEF2F2;
+      --danger-border: #FECACA;
+      --code-bg: #0F172A;
+      --code-ink: #E2E8F0;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --container: 1180px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.55;
+      font-size: 15px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== Top Bar (3-zone contract) ===== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(248, 249, 251, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 4px 0;
+      border-bottom: 1.5px solid transparent;
+      transition: color 150ms var(--ease), border-color 150ms var(--ease);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    .btn-instagram-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 150ms var(--ease), transform 150ms var(--ease);
+    }
+
+    .btn-instagram-header:hover {
+      background: #1E293B;
+    }
+
+    .btn-instagram-header:active {
+      transform: translateY(1px);
+    }
+
+    /* ===== Main Workspace ===== */
+    main {
+      flex: 1;
+      padding: 56px 0 72px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 56px;
+      align-items: start;
+    }
+
+    .hero-kicker {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-kicker .sep {
+      color: var(--border-strong);
+    }
+
+    .hero-title {
+      font-size: clamp(2.15rem, 4vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      max-width: 15ch;
+      text-wrap: balance;
+      margin-bottom: 18px;
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+      max-width: 52ch;
+      margin-bottom: 28px;
+    }
+
+    .profile-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      padding: 6px 0;
+      border-bottom: 1.5px solid transparent;
+      transition: border-color 150ms var(--ease), color 150ms var(--ease);
+    }
+
+    .profile-row:hover {
+      color: var(--accent-hover);
+      border-bottom-color: var(--accent-hover);
+    }
+
+    .steps-section {
+      margin-top: 44px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .step-item h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      margin-right: 4px;
+    }
+
+    .step-item p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+
+    /* ===== Lookup Card (Single elevation) ===== */
+    .lookup-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+    }
+
+    .panel-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .panel-subtitle {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      margin-bottom: 24px;
+    }
+
+    .field-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .digit-counter {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .input-shell {
+      display: flex;
+      align-items: stretch;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease);
+      overflow: hidden;
+    }
+
+    .input-shell:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .input-shell.has-error {
+      border-color: var(--danger);
+    }
+
+    .input-shell.has-error:focus-within {
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.14);
+    }
+
+    .prefix {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 14px;
+      background: var(--surface-muted);
+      border-right: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+      user-select: none;
+    }
+
+    .phone-input {
+      flex: 1;
+      min-width: 0;
+      height: 50px;
+      padding: 0 14px;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+    }
+
+    .phone-input::placeholder {
+      color: #94A3B8;
+      letter-spacing: 0.01em;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 400;
+    }
+
+    .btn-clear-input {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: color 150ms var(--ease);
+    }
+
+    .btn-clear-input.visible {
+      display: flex;
+    }
+
+    .btn-clear-input:hover {
+      color: var(--ink);
+    }
+
+    .helper-row {
+      min-height: 24px;
+      margin: 10px 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .helper-row.error {
+      color: var(--danger);
+      font-weight: 500;
+    }
+
+    .helper-row.success {
+      color: var(--success);
+      font-weight: 500;
+    }
+
+    .btn-primary {
+      width: 100%;
+      height: 48px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease), transform 150ms var(--ease), opacity 150ms var(--ease);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #FFFFFF;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .panel-note {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    /* ===== Results Section ===== */
+    .results-section {
+      margin-top: 56px;
+    }
+
+    .results-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .results-heading-group {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .results-heading {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .results-meta {
+      font-size: 13px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .results-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-secondary {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-muted);
+      border-color: #94A3B8;
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .results-surface {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    /* Record Tabs */
+    .record-tabs {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 24px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      overflow-x: auto;
+    }
+
+    .record-tabs.visible {
+      display: flex;
+    }
+
+    .record-tab {
+      height: 34px;
+      padding: 0 14px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 150ms var(--ease), color 150ms var(--ease);
+    }
+
+    .record-tab:hover {
+      color: var(--ink);
+      background: rgba(15, 23, 42, 0.04);
+    }
+
+    .record-tab.active {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+      font-weight: 600;
+    }
+
+    /* Empty / Error / Skeleton States */
+    .empty-state {
+      padding: 56px 24px;
+      text-align: center;
+    }
+
+    .empty-icon {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 14px;
+      border-radius: 12px;
+      background: var(--surface-muted);
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .empty-state h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .empty-state p {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      max-width: 44ch;
+      margin: 0 auto;
+    }
+
+    .error-state {
+      padding: 28px 24px;
+      background: var(--danger-bg);
+      border-bottom: 1px solid var(--danger-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .error-state-body {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: var(--danger);
+    }
+
+    .error-state-body strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .error-state-body span {
+      font-size: 13.5px;
+      color: #7F1D1D;
+    }
+
+    .detail-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .detail-row {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      min-width: 0;
+    }
+
+    .detail-row:nth-child(odd) {
+      border-right: 1px solid var(--border);
+    }
+
+    .detail-row.full-span {
+      grid-column: 1 / -1;
+      border-right: none;
+    }
+
+    .detail-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .detail-value {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+      word-break: break-word;
+      line-height: 1.5;
+    }
+
+    .detail-value.mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 14.5px;
+    }
+
+    .detail-value.emphasis {
+      font-weight: 600;
+    }
+
+    /* Loading Skeleton */
+    .skeleton-bar {
+      height: 14px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #E2E8F0 25%, #F1F5F9 50%, #E2E8F0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.2s ease-in-out infinite;
+    }
+
+    .skeleton-bar.short {
+      width: 32%;
+      height: 11px;
+      margin-bottom: 10px;
+    }
+
+    .skeleton-bar.wide {
+      width: 72%;
+      height: 17px;
+    }
+
+    @keyframes shimmer {
+      from { background-position: 200% 0; }
+      to { background-position: -200% 0; }
+    }
+
+    /* Raw JSON Panel */
+    .json-section {
+      margin-top: 24px;
+      display: none;
+    }
+
+    .json-section.visible {
+      display: block;
+    }
+
+    .json-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: #1E293B;
+      border-top-left-radius: var(--radius-md);
+      border-top-right-radius: var(--radius-md);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .json-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      color: #CBD5E1;
+      font-weight: 500;
+    }
+
+    .btn-copy-json {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: transparent;
+      color: #E2E8F0;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 150ms var(--ease);
+    }
+
+    .btn-copy-json:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .json-pre {
+      background: var(--code-bg);
+      color: var(--code-ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      line-height: 1.65;
+      padding: 18px;
+      margin: 0;
+      max-height: 340px;
+      overflow: auto;
+      border-bottom-left-radius: var(--radius-md);
+      border-bottom-right-radius: var(--radius-md);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .footer-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink);
+      font-weight: 500;
+      transition: color 150ms var(--ease);
+    }
+
+    .footer-link:hover {
+      color: var(--accent);
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .hero-title {
+        max-width: 18ch;
+      }
+
+      .steps-section {
+        margin-top: 32px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+
+      .topbar-inner {
+        height: 58px;
+        gap: 12px;
+      }
+
+      .container {
+        padding: 0 16px;
+      }
+
+      main {
+        padding: 32px 0 48px;
+      }
+
+      .lookup-panel {
+        padding: 22px;
+      }
+
+      .steps-section {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .detail-list {
+        grid-template-columns: 1fr;
+      }
+
+      .detail-row:nth-child(odd) {
+        border-right: none;
+      }
+
+      .btn-primary,
+      .btn-secondary,
+      .btn-instagram-header {
+        min-height: 44px;
+      }
+
+      .results-actions {
+        width: 100%;
+      }
+
+      .results-actions .btn-secondary {
+        flex: 1;
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation (3-zone contract) -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#1D4ED8"/>
+          <path d="M13 44L22.2 20H27.4L36.6 44H31.5L29.6 38.7H20L18.1 44H13ZM21.5 34.4H28.1L24.8 25L21.5 34.4Z" fill="#FFFFFF"/>
+          <path d="M40.7 44V34.6L32.8 20H38.3L43.2 29.8L48.1 20H53.6L45.7 34.6V44H40.7Z" fill="#FFFFFF"/>
+        </svg>
+        <span>Abhishek Yadav</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#lookup">Lookup</a>
+        <a href="#guide">How It Works</a>
+        <a href="#results">Results</a>
+      </nav>
+
+      <a
+        href="https://www.instagram.com/_abhi.yadavvvv?evlk=MXh2dGFwOGZlNjVpOQ=="
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-instagram-header"
+      >
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+        <span>Instagram</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="container">
+      <!-- Hero & Lookup Split -->
+      <section class="hero-grid" id="lookup">
+        <div>
+          <p class="hero-kicker">
+            <span>Abhishek Yadav</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span>Phone Number Intelligence</span>
+          </p>
+          <h1 class="hero-title">Fast, clear 10-digit phone lookup.</h1>
+          <p class="hero-desc">
+            Query publicly available phone record details through a clean, structured interface built for educational and security awareness research.
+          </p>
+          <a
+            href="https://www.instagram.com/_abhi.yadavvvv?evlk=MXh2dGFwOGZlNjVpOQ=="
+            target="_blank"
+            rel="noopener noreferrer"
+            class="profile-row"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span>Connect with @_abhi.yadavvvv on Instagram</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
+
+          <div class="steps-section" id="guide">
+            <div class="step-item">
+              <h3><span class="step-num">01.</span> Enter number</h3>
+              <p>Type or paste a valid 10-digit Indian mobile number without the country code.</p>
+            </div>
+            <div class="step-item">
+              <h3><span class="step-num">02.</span> Review records</h3>
+              <p>Matched fields appear in a structured table below with instant switching across records.</p>
+            </div>
+            <div class="step-item">
+              <h3><span class="step-num">03.</span> Copy or inspect</h3>
+              <p>Copy formatted details or toggle the raw JSON response directly from the results bar.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lookup Panel -->
+        <div class="lookup-panel">
+          <h2 class="panel-title">Search Number</h2>
+          <p class="panel-subtitle">Enter a 10-digit mobile number to look up available details.</p>
+
+          <form id="lookupForm" novalidate>
+            <div class="field-header">
+              <label for="phoneInput" class="field-label">Mobile Number</label>
+              <span class="digit-counter" id="digitCounter">0 / 10</span>
+            </div>
+
+            <div class="input-shell" id="inputShell">
+              <span class="prefix" aria-hidden="true">+91</span>
+              <input
+                type="tel"
+                id="phoneInput"
+                class="phone-input"
+                placeholder="Enter 10-digit number"
+                maxlength="10"
+                inputmode="numeric"
+                autocomplete="tel-national"
+                aria-describedby="helperMessage"
+              >
+              <button
+                type="button"
+                id="clearBtn"
+                class="btn-clear-input"
+                aria-label="Clear number"
+                title="Clear number"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+
+            <div class="helper-row" id="helperMessage" role="status" aria-live="polite">
+              <span>Ready to search. Paste automatically triggers lookup.</span>
+            </div>
+
+            <button type="submit" class="btn-primary" id="searchBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <span>Search Number</span>
+            </button>
+          </form>
+
+          <p class="panel-note">
+            For educational and security awareness purposes only. Use responsibly and in accordance with applicable laws.
+          </p>
+        </div>
+      </section>
+
+      <!-- Results Region -->
+      <section class="results-section" id="results" aria-label="Lookup results">
+        <div class="results-topbar">
+          <div class="results-heading-group">
+            <h2 class="results-heading">Lookup Results</h2>
+            <span class="results-meta" id="resultsMeta">No search yet</span>
+          </div>
+
+          <div class="results-actions">
+            <button type="button" class="btn-secondary" id="copyDetailsBtn" disabled>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span>Copy Details</span>
+            </button>
+            <button type="button" class="btn-secondary" id="toggleJsonBtn" disabled>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+              <span>View Raw JSON</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="results-surface" id="resultsSurface">
+          <div class="record-tabs" id="recordTabs" role="tablist" aria-label="Matched records"></div>
+          <div id="resultsBody">
+            <div class="empty-state">
+              <div class="empty-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </div>
+              <h3>Waiting for a number</h3>
+              <p>Submit a 10-digit mobile number above to view structured details and raw JSON output.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="json-section" id="jsonSection">
+          <div class="json-header">
+            <span class="json-title">response.json</span>
+            <button type="button" class="btn-copy-json" id="copyJsonBtn">Copy JSON</button>
+          </div>
+          <pre class="json-pre" id="jsonPre"></pre>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <span>© 2026 Abhishek Yadav</span>
+        <span aria-hidden="true">·</span>
+        <span>Educational and security awareness use only</span>
+      </div>
+
+      <a
+        href="https://www.instagram.com/_abhi.yadavvvv?evlk=MXh2dGFwOGZlNjVpOQ=="
+        target="_blank"
+        rel="noopener noreferrer"
+        class="footer-link"
+      >
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+        <span>Instagram</span>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const form = document.getElementById('lookupForm');
+      const phoneInput = document.getElementById('phoneInput');
+      const inputShell = document.getElementById('inputShell');
+      const digitCounter = document.getElementById('digitCounter');
+      const clearBtn = document.getElementById('clearBtn');
+      const helperMessage = document.getElementById('helperMessage');
+      const searchBtn = document.getElementById('searchBtn');
+      const resultsMeta = document.getElementById('resultsMeta');
+      const recordTabs = document.getElementById('recordTabs');
+      const resultsBody = document.getElementById('resultsBody');
+      const copyDetailsBtn = document.getElementById('copyDetailsBtn');
+      const toggleJsonBtn = document.getElementById('toggleJsonBtn');
+      const jsonSection = document.getElementById('jsonSection');
+      const jsonPre = document.getElementById('jsonPre');
+      const copyJsonBtn = document.getElementById('copyJsonBtn');
+
+      const FIELD_MAP = [
+        { keys: ['name', 'full_name', 'customer_name', 'person_name', 'user_name'], label: 'Full Name', emphasis: true },
+        { keys: ['fname', 'father_name', 'fathers_name', 'guardian_name'], label: "Father's Name" },
+        { keys: ['num', 'phone', 'mobile', 'phone_number', 'number', 'contact'], label: 'Phone Number', mono: true, emphasis: true },
+        { keys: ['circle', 'network', 'operator', 'service_provider', 'carrier'], label: 'Network Circle' },
+        { keys: ['email', 'email_id', 'mail', 'email_address'], label: 'Email' },
+        { keys: ['alt', 'alternate_phone', 'alternate_number', 'phone2'], label: 'Alternate Number', mono: true },
+        { keys: ['aadhar', 'aadhaar', 'uid'], label: 'Aadhaar Number', mono: true },
+        { keys: ['address', 'permanent_address', 'current_address', 'residence_address', 'addr'], label: 'Address', fullSpan: true }
+      ];
+
+      let currentRecords = [];
+      let currentRecordIndex = 0;
+      let currentRawData = null;
+      let currentQuery = '';
+      let isLoading = false;
+
+      function setHelper(text, state) {
+        helperMessage.className = 'helper-row' + (state ? ' ' + state : '');
+        helperMessage.textContent = text;
+        inputShell.classList.toggle('has-error', state === 'error');
+      }
+
+      function updateInputMeta() {
+        const len = phoneInput.value.length;
+        digitCounter.textContent = len + ' / 10';
+        clearBtn.classList.toggle('visible', len > 0);
+      }
+
+      function setSearchButtonLoading(loading) {
+        isLoading = loading;
+        searchBtn.disabled = loading;
+        searchBtn.textContent = '';
+
+        if (loading) {
+          const spinner = document.createElement('span');
+          spinner.className = 'spinner';
+          spinner.setAttribute('aria-hidden', 'true');
+          const label = document.createElement('span');
+          label.textContent = 'Searching...';
+          searchBtn.appendChild(spinner);
+          searchBtn.appendChild(label);
+        } else {
+          const svgNS = 'http://www.w3.org/2000/svg';
+          const svg = document.createElementNS(svgNS, 'svg');
+          svg.setAttribute('width', '16');
+          svg.setAttribute('height', '16');
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute('fill', 'none');
+          svg.setAttribute('stroke', 'currentColor');
+          svg.setAttribute('stroke-width', '2.2');
+          svg.setAttribute('stroke-linecap', 'round');
+          svg.setAttribute('stroke-linejoin', 'round');
+          svg.setAttribute('aria-hidden', 'true');
+          const circle = document.createElementNS(svgNS, 'circle');
+          circle.setAttribute('cx', '11');
+          circle.setAttribute('cy', '11');
+          circle.setAttribute('r', '8');
+          const line = document.createElementNS(svgNS, 'line');
+          line.setAttribute('x1', '21');
+          line.setAttribute('y1', '21');
+          line.setAttribute('x2', '16.65');
+          line.setAttribute('y2', '16.65');
+          svg.appendChild(circle);
+          svg.appendChild(line);
+
+          const label = document.createElement('span');
+          label.textContent = 'Search Number';
+          searchBtn.appendChild(svg);
+          searchBtn.appendChild(label);
+        }
+      }
+
+      function renderSkeleton() {
+        recordTabs.classList.remove('visible');
+        recordTabs.textContent = '';
+        resultsBody.textContent = '';
+
+        const grid = document.createElement('div');
+        grid.className = 'detail-list';
+
+        for (let i = 0; i < 6; i++) {
+          const row = document.createElement('div');
+          row.className = 'detail-row';
+          const barShort = document.createElement('div');
+          barShort.className = 'skeleton-bar short';
+          const barWide = document.createElement('div');
+          barWide.className = 'skeleton-bar wide';
+          row.appendChild(barShort);
+          row.appendChild(barWide);
+          grid.appendChild(row);
+        }
+
+        resultsBody.appendChild(grid);
+        resultsMeta.textContent = 'Searching +91 ' + currentQuery + '...';
+        copyDetailsBtn.disabled = true;
+      }
+
+      function renderError(message) {
+        recordTabs.classList.remove('visible');
+        recordTabs.textContent = '';
+        resultsBody.textContent = '';
+        copyDetailsBtn.disabled = true;
+
+        const wrap = document.createElement('div');
+        wrap.className = 'error-state';
+
+        const body = document.createElement('div');
+        body.className = 'error-state-body';
+
+        const textWrap = document.createElement('div');
+        const heading = document.createElement('strong');
+        heading.textContent = 'Lookup could not be completed';
+        const desc = document.createElement('span');
+        desc.textContent = message;
+        textWrap.appendChild(heading);
+        textWrap.appendChild(desc);
+        body.appendChild(textWrap);
+
+        const retryBtn = document.createElement('button');
+        retryBtn.type = 'button';
+        retryBtn.className = 'btn-secondary';
+        retryBtn.textContent = 'Try Again';
+        retryBtn.addEventListener('click', function () {
+          performSearch(currentQuery);
+        });
+
+        wrap.appendChild(body);
+        wrap.appendChild(retryBtn);
+        resultsBody.appendChild(wrap);
+        resultsMeta.textContent = 'Error';
+      }
+
+      function extractEntries(info) {
+        if (!info || typeof info !== 'object') {
+          return [{ label: 'Value', value: String(info), mono: false, emphasis: false, fullSpan: true }];
+        }
+
+        const usedKeys = new Set();
+        const entries = [];
+
+        for (const field of FIELD_MAP) {
+          for (const key of field.keys) {
+            const raw = info[key];
+            if (raw !== undefined && raw !== null && raw !== '' && raw !== 'null' && raw !== 'N/A') {
+              entries.push({
+                label: field.label,
+                value: typeof raw === 'object' ? JSON.stringify(raw) : String(raw),
+                mono: Boolean(field.mono),
+                emphasis: Boolean(field.emphasis),
+                fullSpan: Boolean(field.fullSpan)
+              });
+              usedKeys.add(key);
+              break;
+            }
+          }
+        }
+
+        for (const [key, raw] of Object.entries(info)) {
+          if (usedKeys.has(key)) continue;
+          if (raw === undefined || raw === null || raw === '' || raw === 'null' || raw === 'N/A') continue;
+          const formattedLabel = key
+            .replace(/[_-]+/g, ' ')
+            .replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+          entries.push({
+            label: formattedLabel,
+            value: typeof raw === 'object' ? JSON.stringify(raw) : String(raw),
+            mono: typeof raw === 'number',
+            emphasis: false,
+            fullSpan: String(raw).length > 56
+          });
+        }
+
+        return entries;
+      }
+
+      function renderRecordTabs() {
+        recordTabs.textContent = '';
+        if (currentRecords.length <= 1) {
+          recordTabs.classList.remove('visible');
+          return;
+        }
+
+        recordTabs.classList.add('visible');
+        currentRecords.forEach(function (_item, index) {
+          const tab = document.createElement('button');
+          tab.type = 'button';
+          tab.role = 'tab';
+          tab.className = 'record-tab' + (index === currentRecordIndex ? ' active' : '');
+          tab.setAttribute('aria-selected', index === currentRecordIndex ? 'true' : 'false');
+          tab.textContent = 'Record ' + (index + 1);
+          tab.addEventListener('click', function () {
+            currentRecordIndex = index;
+            renderRecordTabs();
+            renderRecord(currentRecords[currentRecordIndex]);
+          });
+          recordTabs.appendChild(tab);
+        });
+      }
+
+      function renderRecord(info) {
+        resultsBody.textContent = '';
+        const entries = extractEntries(info);
+
+        if (entries.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          const h3 = document.createElement('h3');
+          h3.textContent = 'No populated fields';
+          const p = document.createElement('p');
+          p.textContent = 'The API returned an empty record. Inspect the raw JSON output to review the full payload.';
+          empty.appendChild(h3);
+          empty.appendChild(p);
+          resultsBody.appendChild(empty);
+          copyDetailsBtn.disabled = true;
+          return;
+        }
+
+        const grid = document.createElement('div');
+        grid.className = 'detail-list';
+
+        entries.forEach(function (entry) {
+          const row = document.createElement('div');
+          row.className = 'detail-row' + (entry.fullSpan ? ' full-span' : '');
+
+          const label = document.createElement('div');
+          label.className = 'detail-label';
+          label.textContent = entry.label;
+
+          const value = document.createElement('div');
+          value.className = 'detail-value' + (entry.mono ? ' mono' : '') + (entry.emphasis ? ' emphasis' : '');
+          value.textContent = entry.value;
+
+          row.appendChild(label);
+          row.appendChild(value);
+          grid.appendChild(row);
+        });
+
+        resultsBody.appendChild(grid);
+        copyDetailsBtn.disabled = false;
+      }
+
+      function normalizeRecords(data) {
+        let records = [];
+        if (data && data.data !== undefined) {
+          if (Array.isArray(data.data)) {
+            records = data.data;
+          } else if (data.data !== null && typeof data.data === 'object') {
+            records = [data.data];
+          }
+        } else if (Array.isArray(data)) {
+          records = data;
+        } else if (data !== null && typeof data === 'object') {
+          records = [data];
+        }
+        return records.filter(function (item) {
+          return item !== null && item !== undefined;
+        });
+      }
+
+      async function performSearch(rawValue) {
+        if (isLoading) return;
+        const query = String(rawValue || '').trim();
+
+        if (!/^[0-9]{10}$/.test(query)) {
+          setHelper('Please enter a valid 10-digit mobile number.', 'error');
+          phoneInput.focus();
+          return;
+        }
+
+        currentQuery = query;
+        setHelper('Searching records for +91 ' + query + '...', '');
+        setSearchButtonLoading(true);
+        renderSkeleton();
+
+        try {
+          const response = await fetch('/api/search?query=' + encodeURIComponent(query));
+          let data;
+          try {
+            data = await response.json();
+          } catch {
+            data = { status: 'error', message: 'HTTP error ' + response.status };
+          }
+
+          currentRawData = data;
+          jsonPre.textContent = JSON.stringify(data, null, 2);
+          toggleJsonBtn.disabled = false;
+
+          if (!response.ok || (data && data.status === 'error')) {
+            const msg = (data && data.message) ? data.message : 'Request failed with status ' + response.status;
+            currentRecords = [];
+            setHelper(msg, 'error');
+            renderError(msg);
+          } else {
+            const records = normalizeRecords(data);
+            currentRecords = records;
+            currentRecordIndex = 0;
+
+            if (records.length > 0) {
+              const countText = records.length === 1 ? '1 record found' : records.length + ' records found';
+              resultsMeta.textContent = '+91 ' + query + ' · ' + countText;
+              setHelper('Search complete — ' + countText + '.', 'success');
+              renderRecordTabs();
+              renderRecord(records[0]);
+            } else {
+              resultsMeta.textContent = '+91 ' + query + ' · 0 records';
+              setHelper('No data found for this number.', 'error');
+              renderError('No matching records were returned for +91 ' + query + '.');
+            }
+          }
+        } catch (err) {
+          const msg = err instanceof Error ? err.message : 'Network error. Please try again.';
+          currentRawData = { status: 'error', message: msg };
+          jsonPre.textContent = JSON.stringify(currentRawData, null, 2);
+          toggleJsonBtn.disabled = false;
+          setHelper('Connection error. Please try again.', 'error');
+          renderError(msg);
+        } finally {
+          setSearchButtonLoading(false);
+        }
+      }
+
+      function copyWithFeedback(text, button, defaultText) {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+        navigator.clipboard.writeText(text).then(function () {
+          const span = button.querySelector('span') || button;
+          span.textContent = 'Copied';
+          setTimeout(function () {
+            span.textContent = defaultText;
+          }, 1600);
+        });
+      }
+
+      phoneInput.addEventListener('input', function () {
+        const cleaned = this.value.replace(/[^0-9]/g, '').slice(0, 10);
+        if (this.value !== cleaned) {
+          this.value = cleaned;
+        }
+        updateInputMeta();
+        if (inputShell.classList.contains('has-error')) {
+          setHelper('Ready to search.', '');
+        }
+      });
+
+      phoneInput.addEventListener('paste', function () {
+        setTimeout(function () {
+          const cleaned = phoneInput.value.replace(/[^0-9]/g, '').slice(0, 10);
+          phoneInput.value = cleaned;
+          updateInputMeta();
+          if (cleaned.length === 10) {
+            performSearch(cleaned);
+          }
+        }, 60);
+      });
+
+      clearBtn.addEventListener('click', function () {
+        phoneInput.value = '';
+        updateInputMeta();
+        setHelper('Ready to search. Paste automatically triggers lookup.', '');
+        phoneInput.focus();
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        performSearch(phoneInput.value);
+      });
+
+      toggleJsonBtn.addEventListener('click', function () {
+        const open = jsonSection.classList.toggle('visible');
+        const label = toggleJsonBtn.querySelector('span');
+        label.textContent = open ? 'Hide Raw JSON' : 'View Raw JSON';
+        if (open) {
+          jsonSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+
+      copyDetailsBtn.addEventListener('click', function () {
+        const record = currentRecords[currentRecordIndex];
+        if (!record) return;
+        const lines = extractEntries(record).map(function (entry) {
+          return entry.label + ': ' + entry.value;
+        });
+        copyWithFeedback(lines.join('\n'), copyDetailsBtn, 'Copy Details');
+      });
+
+      copyJsonBtn.addEventListener('click', function () {
+        if (!currentRawData) return;
+        copyWithFeedback(JSON.stringify(currentRawData, null, 2), copyJsonBtn, 'Copy JSON');
+      });
+
+      updateInputMeta();
+    })();
+  </script>
+</body>
+</html>
